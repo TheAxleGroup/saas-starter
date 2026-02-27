@@ -9,7 +9,7 @@ import {
   CardTitle,
   CardFooter
 } from '@/components/ui/card';
-import { customerPortalAction } from '@/lib/payments/actions';
+import { cancelSubscriptionAction } from '@/lib/payments/actions';
 import { useActionState } from 'react';
 import { TeamDataWithMembers, User } from '@/lib/db/schema';
 import { removeTeamMember, inviteTeamMember } from '@/app/(login)/actions';
@@ -19,6 +19,7 @@ import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Loader2, PlusCircle } from 'lucide-react';
+import Link from 'next/link';
 
 type ActionState = {
   error?: string;
@@ -60,11 +61,19 @@ function ManageSubscription() {
                   : 'No active subscription'}
               </p>
             </div>
-            <form action={customerPortalAction}>
-              <Button type="submit" variant="outline">
-                Manage Subscription
-              </Button>
-            </form>
+            <div className="flex gap-2">
+              {teamData?.subscriptionStatus === 'active' ? (
+                <form action={cancelSubscriptionAction}>
+                  <Button type="submit" variant="outline">
+                    Cancel Subscription
+                  </Button>
+                </form>
+              ) : (
+                <Button asChild variant="outline">
+                  <Link href="/pricing">View Plans</Link>
+                </Button>
+              )}
+            </div>
           </div>
         </div>
       </CardContent>
